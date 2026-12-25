@@ -1,0 +1,350 @@
+{
+  "cpu": [
+    {
+      "version": "initial",
+      "service": {
+        "device": "cpu",
+        "pid": 30552,
+        "instance": "9d6f6ec56f03440b8d6f92d69da471a1",
+        "completed": 0,
+        "failed": 0,
+        "state": "ready",
+        "providers": [
+          "CPUExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "startup_s": 17.427
+      },
+      "batches": [
+        {
+          "instance": "9d6f6ec56f03440b8d6f92d69da471a1",
+          "pid": 30552,
+          "device": "cpu",
+          "job": "8ae176ec4d3b4c6d915e9fb89a789ffc",
+          "batch": "BATCH_FACE_10000",
+          "batch_id": "B20261225_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1425
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.5552,
+          "inference_s": 42.5103,
+          "elapsed_s": 43.535,
+          "output": "output-service/cpu/8ae176ec4d3b4c6d915e9fb89a789ffc",
+          "round_trip_s": 43.6994,
+          "pack_sha256": "e04dae6c0d3811e57563b01c5a847dd47113fffd24a5bba779927f1187ac49b6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "9d6f6ec56f03440b8d6f92d69da471a1",
+          "pid": 30552,
+          "device": "cpu",
+          "job": "ba1582600f7d4a8090f0c62a8fa4c7b5",
+          "batch": "BATCH_SERVICE_1",
+          "batch_id": "SERVICE_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1428
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.259,
+          "inference_s": 44.1247,
+          "elapsed_s": 44.8533,
+          "output": "output-service/cpu/ba1582600f7d4a8090f0c62a8fa4c7b5",
+          "round_trip_s": 44.9516,
+          "pack_sha256": "4738a6065bb5ecb671f41106a6bf0057a15ebf0ddc441f24461a5d9ac55e48d6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "9d6f6ec56f03440b8d6f92d69da471a1",
+          "pid": 30552,
+          "device": "cpu",
+          "job": "2d28b23525d94e928ec583649287c30c",
+          "batch": "BATCH_SERVICE_2",
+          "batch_id": "SERVICE_02",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1366
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.2081,
+          "inference_s": 32.5131,
+          "elapsed_s": 33.1507,
+          "output": "output-service/cpu/2d28b23525d94e928ec583649287c30c",
+          "round_trip_s": 33.2798,
+          "pack_sha256": "9286db9d359507c41ac5edd943440755c47839dac44c037ffae18b8ab2f1d88e",
+          "all_fields_verified": true
+        }
+      ],
+      "median": 43.6994,
+      "under_12s": 0
+    },
+    {
+      "version": "optimized",
+      "service": {
+        "device": "cpu",
+        "pid": 31052,
+        "instance": "a789c0f51aef44cd843810c812c54844",
+        "completed": 0,
+        "failed": 0,
+        "state": "ready",
+        "providers": [
+          "CPUExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "startup_s": 1.326
+      },
+      "batches": [
+        {
+          "instance": "a789c0f51aef44cd843810c812c54844",
+          "pid": 31052,
+          "device": "cpu",
+          "job": "7cea1f95db02493181952f0ee5c0c293",
+          "batch": "BATCH_FACE_10000",
+          "batch_id": "B20261225_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1425
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.1169,
+          "inference_s": 8.9063,
+          "elapsed_s": 9.46,
+          "output": "output-service/cpu/7cea1f95db02493181952f0ee5c0c293",
+          "round_trip_s": 9.5373,
+          "pack_sha256": "e04dae6c0d3811e57563b01c5a847dd47113fffd24a5bba779927f1187ac49b6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "a789c0f51aef44cd843810c812c54844",
+          "pid": 31052,
+          "device": "cpu",
+          "job": "c6376720fc264427a4d8002f09486846",
+          "batch": "BATCH_SERVICE_1",
+          "batch_id": "SERVICE_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1428
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.1624,
+          "inference_s": 8.806,
+          "elapsed_s": 9.2554,
+          "output": "output-service/cpu/c6376720fc264427a4d8002f09486846",
+          "round_trip_s": 9.3498,
+          "pack_sha256": "4738a6065bb5ecb671f41106a6bf0057a15ebf0ddc441f24461a5d9ac55e48d6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "a789c0f51aef44cd843810c812c54844",
+          "pid": 31052,
+          "device": "cpu",
+          "job": "869bf4777f8a433d89d4e2a74f1c3e99",
+          "batch": "BATCH_SERVICE_2",
+          "batch_id": "SERVICE_02",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1366
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.1029,
+          "inference_s": 9.2061,
+          "elapsed_s": 9.5569,
+          "output": "output-service/cpu/869bf4777f8a433d89d4e2a74f1c3e99",
+          "round_trip_s": 9.6417,
+          "pack_sha256": "9286db9d359507c41ac5edd943440755c47839dac44c037ffae18b8ab2f1d88e",
+          "all_fields_verified": true
+        }
+      ],
+      "median": 9.5373,
+      "under_12s": 3
+    }
+  ],
+  "gpu": [
+    {
+      "version": "initial",
+      "service": {
+        "device": "gpu",
+        "pid": 2108,
+        "instance": "f9a8e76a40d243f890d826248301cc11",
+        "completed": 0,
+        "failed": 0,
+        "state": "ready",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CUDAExecutionProvider"
+        ],
+        "startup_s": 21.134
+      },
+      "batches": [
+        {
+          "instance": "f9a8e76a40d243f890d826248301cc11",
+          "pid": 2108,
+          "device": "gpu",
+          "job": "cb21d208500448fb92825682615e6628",
+          "batch": "BATCH_FACE_10000",
+          "batch_id": "B20261225_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1437
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.3263,
+          "inference_s": 11.2161,
+          "elapsed_s": 12.3282,
+          "output": "output-service/gpu/cb21d208500448fb92825682615e6628",
+          "round_trip_s": 12.4362,
+          "pack_sha256": "e04dae6c0d3811e57563b01c5a847dd47113fffd24a5bba779927f1187ac49b6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "f9a8e76a40d243f890d826248301cc11",
+          "pid": 2108,
+          "device": "gpu",
+          "job": "8c4c8a7132dd489b9c76507a864d7ba5",
+          "batch": "BATCH_SERVICE_1",
+          "batch_id": "SERVICE_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1447
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.2126,
+          "inference_s": 11.344,
+          "elapsed_s": 11.9279,
+          "output": "output-service/gpu/8c4c8a7132dd489b9c76507a864d7ba5",
+          "round_trip_s": 12.0202,
+          "pack_sha256": "4738a6065bb5ecb671f41106a6bf0057a15ebf0ddc441f24461a5d9ac55e48d6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "f9a8e76a40d243f890d826248301cc11",
+          "pid": 2108,
+          "device": "gpu",
+          "job": "2f44d98cb53c4e7ea1868b521f66bed8",
+          "batch": "BATCH_SERVICE_2",
+          "batch_id": "SERVICE_02",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1365
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.1797,
+          "inference_s": 10.0285,
+          "elapsed_s": 10.5831,
+          "output": "output-service/gpu/2f44d98cb53c4e7ea1868b521f66bed8",
+          "round_trip_s": 10.6662,
+          "pack_sha256": "9286db9d359507c41ac5edd943440755c47839dac44c037ffae18b8ab2f1d88e",
+          "all_fields_verified": true
+        }
+      ],
+      "median": 12.0202,
+      "under_12s": 1
+    },
+    {
+      "version": "optimized",
+      "service": {
+        "device": "gpu",
+        "pid": 29788,
+        "instance": "b1948a22966c4feca31a77c23c219402",
+        "completed": 0,
+        "failed": 0,
+        "state": "ready",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CUDAExecutionProvider"
+        ],
+        "startup_s": 15.113
+      },
+      "batches": [
+        {
+          "instance": "b1948a22966c4feca31a77c23c219402",
+          "pid": 29788,
+          "device": "gpu",
+          "job": "3d7c79ded8434a7b9babb907bfc4ecfd",
+          "batch": "BATCH_FACE_10000",
+          "batch_id": "B20261225_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1437
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.0915,
+          "inference_s": 3.9604,
+          "elapsed_s": 4.3414,
+          "output": "output-service/gpu/3d7c79ded8434a7b9babb907bfc4ecfd",
+          "round_trip_s": 4.4498,
+          "pack_sha256": "e04dae6c0d3811e57563b01c5a847dd47113fffd24a5bba779927f1187ac49b6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "b1948a22966c4feca31a77c23c219402",
+          "pid": 29788,
+          "device": "gpu",
+          "job": "04cfe1e5e5b24b61addffb4950a69c4b",
+          "batch": "BATCH_SERVICE_1",
+          "batch_id": "SERVICE_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1447
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.0906,
+          "inference_s": 3.706,
+          "elapsed_s": 4.2301,
+          "output": "output-service/gpu/04cfe1e5e5b24b61addffb4950a69c4b",
+          "round_trip_s": 4.3122,
+          "pack_sha256": "4738a6065bb5ecb671f41106a6bf0057a15ebf0ddc441f24461a5d9ac55e48d6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "b1948a22966c4feca31a77c23c219402",
+          "pid": 29788,
+          "device": "gpu",
+          "job": "906a9f63cbcb41c8a8bed4f9bd25232d",
+          "batch": "BATCH_SERVICE_2",
+          "batch_id": "SERVICE_02",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {
+            "WARN_GENDER_NAME_MISMATCH": 1365
+          },
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.0792,
+          "inference_s": 3.6769,
+          "elapsed_s": 4.0527,
+          "output": "output-service/gpu/906a9f63cbcb41c8a8bed4f9bd25232d",
+          "round_trip_s": 4.1393,
+          "pack_sha256": "9286db9d359507c41ac5edd943440755c47839dac44c037ffae18b8ab2f1d88e",
+          "all_fields_verified": true
+        }
+      ],
+      "median": 4.3122,
+      "under_12s": 3
+    }
+  ]
+}

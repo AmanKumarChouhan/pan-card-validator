@@ -1,0 +1,245 @@
+{
+  "source": "FairFace by Kimmo Karkkainen and Jungseock Joo (2021)\nhttps://github.com/joojs/fairface\nhttps://creativecommons.org/licenses/by/4.0/\nSource: https://huggingface.co/datasets/HuggingFaceM4/FairFace (0.25)\nLocal evaluation only. Source files unmodified. Sample selected by image digest.\nTemporary resized 200x200 JPEGs and mock data removed after benchmarking.\nPrior Flickr photo licenses and individual rights may also apply.\n",
+  "revision": "54d573cdb8b5af490ba8da9da2799628f6e5c496",
+  "eligible": 10203,
+  "rows": 10000,
+  "sample_index_sha256": "1c3950c25dbaf04ca2dbf239b1d4b3696f700c0a64de9aed987e50f054d2af1d",
+  "labels": {
+    "F": 4701,
+    "M": 5299
+  },
+  "splits": {
+    "train": 8905,
+    "validation": 1095
+  },
+  "model": "YuNet 2023mar + Intel retail-0013",
+  "threshold": 0.85,
+  "nms": 0.3,
+  "onnxruntime": "1.32.0",
+  "cpu": {
+    "providers": [
+      "CPUExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "workers": 4,
+    "batch_size": 64,
+    "pipeline": [
+      {
+        "elapsed_s": 16.9535,
+        "rows": 10000,
+        "clean": 6597,
+        "verified": true,
+        "flags": {
+          "ERR_BLURRY_PHOTO": 2929,
+          "ERR_DARK_PHOTO": 1100,
+          "ERR_MULTIPLE_FACES": 10,
+          "ERR_NO_FACE": 63
+        },
+        "photos_reaching_detector": 6670,
+        "detected_crop": {
+          "classified": 6597,
+          "matched": 5776,
+          "skipped": 3403,
+          "agreement_pct": 87.555,
+          "matched_of_all_pct": 57.76,
+          "reference_then_output": {
+            "MM": 3277,
+            "MF": 172,
+            "FM": 649,
+            "FF": 2499
+          }
+        }
+      },
+      {
+        "elapsed_s": 54.4799,
+        "rows": 10000,
+        "clean": 6597,
+        "verified": true,
+        "flags": {
+          "ERR_BLURRY_PHOTO": 2929,
+          "ERR_DARK_PHOTO": 1100,
+          "ERR_MULTIPLE_FACES": 10,
+          "ERR_NO_FACE": 63
+        },
+        "photos_reaching_detector": 6670,
+        "detected_crop": {
+          "classified": 6597,
+          "matched": 5776,
+          "skipped": 3403,
+          "agreement_pct": 87.555,
+          "matched_of_all_pct": 57.76,
+          "reference_then_output": {
+            "MM": 3277,
+            "MF": 172,
+            "FM": 649,
+            "FF": 2499
+          }
+        }
+      },
+      {
+        "elapsed_s": 49.2169,
+        "rows": 10000,
+        "clean": 6597,
+        "verified": true,
+        "flags": {
+          "ERR_BLURRY_PHOTO": 2929,
+          "ERR_DARK_PHOTO": 1100,
+          "ERR_MULTIPLE_FACES": 10,
+          "ERR_NO_FACE": 63
+        },
+        "photos_reaching_detector": 6670,
+        "detected_crop": {
+          "classified": 6597,
+          "matched": 5776,
+          "skipped": 3403,
+          "agreement_pct": 87.555,
+          "matched_of_all_pct": 57.76,
+          "reference_then_output": {
+            "MM": 3277,
+            "MF": 172,
+            "FM": 649,
+            "FF": 2499
+          }
+        }
+      }
+    ],
+    "median_s": 49.2169,
+    "standalone": {
+      "elapsed_s": 28.6739,
+      "photos": 10000,
+      "no_face": 116,
+      "exactly_one": 9870,
+      "multiple": 14,
+      "detected_pct": 98.84,
+      "mock_signature_hits": 0,
+      "aligned_crop": {
+        "classified": 10000,
+        "matched": 8803,
+        "skipped": 0,
+        "agreement_pct": 88.03,
+        "matched_of_all_pct": 88.03,
+        "reference_then_output": {
+          "MM": 5058,
+          "MF": 241,
+          "FM": 956,
+          "FF": 3745
+        }
+      }
+    }
+  },
+  "gpu": {
+    "providers": [
+      "CUDAExecutionProvider",
+      "CUDAExecutionProvider"
+    ],
+    "workers": 6,
+    "batch_size": 64,
+    "pipeline": [
+      {
+        "elapsed_s": 154.2818,
+        "rows": 10000,
+        "clean": 6597,
+        "verified": true,
+        "flags": {
+          "ERR_BLURRY_PHOTO": 2929,
+          "ERR_DARK_PHOTO": 1100,
+          "ERR_MULTIPLE_FACES": 10,
+          "ERR_NO_FACE": 63
+        },
+        "photos_reaching_detector": 6670,
+        "detected_crop": {
+          "classified": 6597,
+          "matched": 5780,
+          "skipped": 3403,
+          "agreement_pct": 87.616,
+          "matched_of_all_pct": 57.8,
+          "reference_then_output": {
+            "MM": 3279,
+            "MF": 171,
+            "FM": 646,
+            "FF": 2501
+          }
+        }
+      },
+      {
+        "elapsed_s": 112.2176,
+        "rows": 10000,
+        "clean": 6597,
+        "verified": true,
+        "flags": {
+          "ERR_BLURRY_PHOTO": 2929,
+          "ERR_DARK_PHOTO": 1100,
+          "ERR_MULTIPLE_FACES": 10,
+          "ERR_NO_FACE": 63
+        },
+        "photos_reaching_detector": 6670,
+        "detected_crop": {
+          "classified": 6597,
+          "matched": 5780,
+          "skipped": 3403,
+          "agreement_pct": 87.616,
+          "matched_of_all_pct": 57.8,
+          "reference_then_output": {
+            "MM": 3279,
+            "MF": 171,
+            "FM": 646,
+            "FF": 2501
+          }
+        }
+      },
+      {
+        "elapsed_s": 103.5877,
+        "rows": 10000,
+        "clean": 6597,
+        "verified": true,
+        "flags": {
+          "ERR_BLURRY_PHOTO": 2929,
+          "ERR_DARK_PHOTO": 1100,
+          "ERR_MULTIPLE_FACES": 10,
+          "ERR_NO_FACE": 63
+        },
+        "photos_reaching_detector": 6670,
+        "detected_crop": {
+          "classified": 6597,
+          "matched": 5780,
+          "skipped": 3403,
+          "agreement_pct": 87.616,
+          "matched_of_all_pct": 57.8,
+          "reference_then_output": {
+            "MM": 3279,
+            "MF": 171,
+            "FM": 646,
+            "FF": 2501
+          }
+        }
+      }
+    ],
+    "median_s": 112.2176,
+    "standalone": {
+      "elapsed_s": 12.2029,
+      "photos": 10000,
+      "no_face": 116,
+      "exactly_one": 9870,
+      "multiple": 14,
+      "detected_pct": 98.84,
+      "mock_signature_hits": 0,
+      "aligned_crop": {
+        "classified": 10000,
+        "matched": 8801,
+        "skipped": 0,
+        "agreement_pct": 88.01,
+        "matched_of_all_pct": 88.01,
+        "reference_then_output": {
+          "MM": 5057,
+          "MF": 242,
+          "FM": 957,
+          "FF": 3744
+        }
+      }
+    }
+  },
+  "cpu_gpu_differences": {
+    "face_count": 2,
+    "aligned_class": 2
+  }
+}

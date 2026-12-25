@@ -1,0 +1,121 @@
+{
+  "photos": 203,
+  "male": 112,
+  "quality": {
+    "dark": {
+      "selected": 40,
+      "grid": [
+        {
+          "limit": 55,
+          "original_flags": 21,
+          "control_hits": 203
+        },
+        {
+          "limit": 50,
+          "original_flags": 15,
+          "control_hits": 203
+        },
+        {
+          "limit": 45,
+          "original_flags": 11,
+          "control_hits": 203
+        },
+        {
+          "limit": 40,
+          "original_flags": 6,
+          "control_hits": 202
+        }
+      ]
+    },
+    "bright": {
+      "selected": 215,
+      "grid": [
+        {
+          "limit": 230,
+          "original_flags": 0,
+          "control_hits": 16
+        },
+        {
+          "limit": 225,
+          "original_flags": 0,
+          "control_hits": 49
+        },
+        {
+          "limit": 220,
+          "original_flags": 0,
+          "control_hits": 128
+        },
+        {
+          "limit": 215,
+          "original_flags": 0,
+          "control_hits": 182
+        }
+      ]
+    },
+    "blur": {
+      "selected": 50,
+      "grid": [
+        {
+          "limit": 80,
+          "original_flags": 58,
+          "control_hits": 201
+        },
+        {
+          "limit": 70,
+          "original_flags": 44,
+          "control_hits": 198
+        },
+        {
+          "limit": 60,
+          "original_flags": 35,
+          "control_hits": 196
+        },
+        {
+          "limit": 50,
+          "original_flags": 29,
+          "control_hits": 191
+        },
+        {
+          "limit": 40,
+          "original_flags": 19,
+          "control_hits": 175
+        }
+      ]
+    }
+  },
+  "classifier": {
+    "None": {
+      "scale": 0.776524,
+      "bias": -0.90044,
+      "count": 203,
+      "raw": 177,
+      "adjusted": 179,
+      "loss": 0.281551331281662
+    },
+    "0.0": {
+      "scale": 1.016234,
+      "bias": -1.05303,
+      "count": 199,
+      "raw": 175,
+      "adjusted": 184,
+      "loss": 0.2353249490261078
+    },
+    "0.1": {
+      "scale": 0.811528,
+      "bias": -0.862719,
+      "count": 199,
+      "raw": 178,
+      "adjusted": 180,
+      "loss": 0.26668357849121094
+    },
+    "0.2": {
+      "scale": 0.817189,
+      "bias": -0.944747,
+      "count": 199,
+      "raw": 175,
+      "adjusted": 179,
+      "loss": 0.26364198327064514
+    }
+  },
+  "margin": "0.0"
+}

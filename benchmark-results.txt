@@ -1,0 +1,23 @@
+Demo inference | 10000 rows | 6 workers | indexed media
+Stage 0 manifest 0.3559s | Stage 1 rules 0.1142s | Stage 2 media 3.8514s | Stage 3 inference 0.1051s
+Total 4.6905s | clean 10000 | reported 0 | DEMO ONLY
+process run 1 including Python startup 7.3590s | verified all 10000 rows, 0 flags
+Stage 0 manifest 0.3444s | Stage 1 rules 0.1145s | Stage 2 media 3.7395s | Stage 3 inference 0.1187s
+Total 4.6243s | clean 10000 | reported 0 | DEMO ONLY
+process run 2 including Python startup 7.2693s | verified all 10000 rows, 0 flags
+Stage 0 manifest 0.3626s | Stage 1 rules 0.0917s | Stage 2 media 3.9115s | Stage 3 inference 0.1025s
+Total 4.7608s | clean 10000 | reported 0 | DEMO ONLY
+process run 3 including Python startup 7.0012s | verified all 10000 rows, 0 flags
+Median 7.2693s | max 7.3590s | under 12s in 3/3 runs
+PAN validator - 10,000 synthetic records with simulated inference
+Demo inference | 10000 rows | 6 workers | indexed media
+Stage 0 manifest 0.3294s | Stage 1 rules 0.1326s | Stage 2 media 3.7620s | Stage 3 inference 0.1041s
+Total 4.6159s | clean 10000 | reported 0 | DEMO ONLY
+process run 1 including Python startup 7.3406s | verified all 10000 rows, 0 flags
+Stage 0 manifest 0.3567s | Stage 1 rules 0.0798s | Stage 2 media 4.0865s | Stage 3 inference 0.1084s
+Total 7.1077s | clean 10000 | reported 0 | DEMO ONLY
+process run 2 including Python startup 9.7886s | verified all 10000 rows, 0 flags
+Stage 0 manifest 0.3731s | Stage 1 rules 0.1252s | Stage 2 media 3.7006s | Stage 3 inference 0.1076s
+Total 4.5847s | clean 10000 | reported 0 | DEMO ONLY
+process run 3 including Python startup 7.0639s | verified all 10000 rows, 0 flags
+Median 7.3406s | max 9.7886s | under 12s in 3/3 runs

@@ -1,0 +1,12 @@
+{
+  "ROHAN": {"gender": "M", "conf": 0.95},
+  "PRIYA": {"gender": "F", "conf": 0.96},
+  "ARJUN": {"gender": "M", "conf": 0.94},
+  "ANANYA": {"gender": "F", "conf": 0.94},
+  "VIKRAM": {"gender": "M", "conf": 0.95},
+  "NEHA": {"gender": "F", "conf": 0.96},
+  "RAHUL": {"gender": "M", "conf": 0.94},
+  "MEERA": {"gender": "F", "conf": 0.97},
+  "AMAN": {"gender": "M", "conf": 0.80},
+  "KIRAN": {"gender": "F", "conf": 0.52}
+}

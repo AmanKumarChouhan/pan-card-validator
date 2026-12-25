@@ -1,0 +1,172 @@
+{
+  "models": {
+    "retail62_fp16.onnx": "36318cd1bc643272100c99a8b86eca8421d800f41920b041fc6c89058281c854",
+    "retail62_fp32.onnx": "954399d7bd4e00e926127921ef7d2b63002dbbea0dbac1e278b569bdc0410edc",
+    "yunet128_fp16.onnx": "16fe8e6bad6688c85d434d17e2ea370c68662d70e33e7bb995f2f89941c2bdc0",
+    "yunet128_fp32.onnx": "cb0dbadf8a3737a0ee22c3c2b537fcf10f16a9baa634dcb84971656b9b937ea0"
+  },
+  "benchmark": {
+    "cpu": {
+      "startup": {
+        "device": "cpu",
+        "pid": 22432,
+        "instance": "b61013bef15e4c3ca885c7c7c8d14ab6",
+        "completed": 0,
+        "failed": 0,
+        "state": "ready",
+        "models": "YuNet 2023mar + Intel retail-0013",
+        "providers": [
+          "CPUExecutionProvider",
+          "CPUExecutionProvider"
+        ],
+        "startup_s": 3.324
+      },
+      "jobs": [
+        {
+          "instance": "b61013bef15e4c3ca885c7c7c8d14ab6",
+          "pid": 22432,
+          "device": "cpu",
+          "job": "4be2dc344595481881a96db27ee1e14e",
+          "batch": "BATCH_FACE_10000",
+          "batch_id": "B20261225_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {},
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.1522,
+          "inference_s": 8.8575,
+          "elapsed_s": 9.2635,
+          "output": "output-service/cpu/4be2dc344595481881a96db27ee1e14e",
+          "round_trip_s": 9.2975,
+          "pack_sha256": "e04dae6c0d3811e57563b01c5a847dd47113fffd24a5bba779927f1187ac49b6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "b61013bef15e4c3ca885c7c7c8d14ab6",
+          "pid": 22432,
+          "device": "cpu",
+          "job": "1dbb55ed523a45269d588093f41fbbfb",
+          "batch": "BATCH_SERVICE_1",
+          "batch_id": "SERVICE_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {},
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.0926,
+          "inference_s": 8.5618,
+          "elapsed_s": 8.9016,
+          "output": "output-service/cpu/1dbb55ed523a45269d588093f41fbbfb",
+          "round_trip_s": 8.9973,
+          "pack_sha256": "4738a6065bb5ecb671f41106a6bf0057a15ebf0ddc441f24461a5d9ac55e48d6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "b61013bef15e4c3ca885c7c7c8d14ab6",
+          "pid": 22432,
+          "device": "cpu",
+          "job": "ab3f8940494a4b32b30d54add6e13a17",
+          "batch": "BATCH_SERVICE_2",
+          "batch_id": "SERVICE_02",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {},
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.1405,
+          "inference_s": 8.8452,
+          "elapsed_s": 9.3467,
+          "output": "output-service/cpu/ab3f8940494a4b32b30d54add6e13a17",
+          "round_trip_s": 9.4338,
+          "pack_sha256": "9286db9d359507c41ac5edd943440755c47839dac44c037ffae18b8ab2f1d88e",
+          "all_fields_verified": true
+        }
+      ],
+      "median_s": 9.2975,
+      "max_s": 9.4338,
+      "under_12s": 3
+    },
+    "gpu": {
+      "startup": {
+        "device": "gpu",
+        "pid": 468,
+        "instance": "49a6b36f78ea494fb56256fb96e55f99",
+        "completed": 0,
+        "failed": 0,
+        "state": "ready",
+        "models": "YuNet 2023mar + Intel retail-0013",
+        "providers": [
+          "CUDAExecutionProvider",
+          "CUDAExecutionProvider"
+        ],
+        "startup_s": 8.346
+      },
+      "jobs": [
+        {
+          "instance": "49a6b36f78ea494fb56256fb96e55f99",
+          "pid": 468,
+          "device": "gpu",
+          "job": "8acb9dcd98d84f618273cc088799afea",
+          "batch": "BATCH_FACE_10000",
+          "batch_id": "B20261225_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {},
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.0943,
+          "inference_s": 2.5917,
+          "elapsed_s": 2.9565,
+          "output": "output-service/gpu/8acb9dcd98d84f618273cc088799afea",
+          "round_trip_s": 3.0195,
+          "pack_sha256": "e04dae6c0d3811e57563b01c5a847dd47113fffd24a5bba779927f1187ac49b6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "49a6b36f78ea494fb56256fb96e55f99",
+          "pid": 468,
+          "device": "gpu",
+          "job": "45db723280c5420698e3e86d4f9549d3",
+          "batch": "BATCH_SERVICE_1",
+          "batch_id": "SERVICE_01",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {},
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.0788,
+          "inference_s": 2.5855,
+          "elapsed_s": 2.9682,
+          "output": "output-service/gpu/45db723280c5420698e3e86d4f9549d3",
+          "round_trip_s": 3.067,
+          "pack_sha256": "4738a6065bb5ecb671f41106a6bf0057a15ebf0ddc441f24461a5d9ac55e48d6",
+          "all_fields_verified": true
+        },
+        {
+          "instance": "49a6b36f78ea494fb56256fb96e55f99",
+          "pid": 468,
+          "device": "gpu",
+          "job": "3baea97ad35a434b9eff23474cb06db1",
+          "batch": "BATCH_SERVICE_2",
+          "batch_id": "SERVICE_02",
+          "rows": 10000,
+          "clean": 10000,
+          "flags": {},
+          "detections": 20000,
+          "classifications": 10000,
+          "media_wait_s": 0.0792,
+          "inference_s": 2.551,
+          "elapsed_s": 2.8795,
+          "output": "output-service/gpu/3baea97ad35a434b9eff23474cb06db1",
+          "round_trip_s": 2.9673,
+          "pack_sha256": "9286db9d359507c41ac5edd943440755c47839dac44c037ffae18b8ab2f1d88e",
+          "all_fields_verified": true
+        }
+      ],
+      "median_s": 3.0195,
+      "max_s": 3.067,
+      "under_12s": 3
+    }
+  }
+}

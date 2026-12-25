@@ -1,0 +1,36 @@
+Research benchmark - real CUDA inference on synthetic inputs only
+One cold and three warm batches. Wait for model initialization.
+CUDA | FP16 | SCRFD 128 | attribute 96 | batch 64 | 6 workers | synthetic only
+Fixture BATCH_FACE_10000
+Cold start
+Providers: CUDAExecutionProvider, CUDAExecutionProvider
+normal | 10000 rows | 20000 detector inputs | 10000 classifier inputs | 10000 clean | {'WARN_GENDER_NAME_MISMATCH': 1437}
+model init 2.131s | media 1.155s | inference 25.599s | total 29.232s | under 12s = False
+Warm sessions and workers
+normal | 10000 rows | 20000 detector inputs | 10000 classifier inputs | 10000 clean | {'WARN_GENDER_NAME_MISMATCH': 1437}
+model init 0.000s | media 0.134s | inference 6.322s | total 6.730s | under 12s = True
+Warm sessions and workers
+normal | 10000 rows | 20000 detector inputs | 10000 classifier inputs | 10000 clean | {'WARN_GENDER_NAME_MISMATCH': 1437}
+model init 0.000s | media 0.106s | inference 5.624s | total 5.921s | under 12s = True
+Warm sessions and workers
+normal | 10000 rows | 20000 detector inputs | 10000 classifier inputs | 10000 clean | {'WARN_GENDER_NAME_MISMATCH': 1437}
+model init 0.000s | media 0.125s | inference 5.737s | total 6.065s | under 12s = True
+Warm normal: median 6.065s | max 6.730s | under 12s 3/3
+Research benchmark - real CUDA inference on synthetic inputs only
+One cold and three warm batches. Wait for model initialization.
+CUDA | FP16 | SCRFD 128 | attribute 96 | batch 64 | 6 workers | synthetic only
+Fixture BATCH_10000
+Cold start
+Providers: CUDAExecutionProvider, CUDAExecutionProvider
+normal | 10000 rows | 20000 detector inputs | 0 classifier inputs | 0 clean | {'ERR_NO_FACE': 10000}
+model init 1.082s | media 1.367s | inference 14.196s | total 16.920s | under 12s = False
+Warm sessions and workers
+normal | 10000 rows | 20000 detector inputs | 0 classifier inputs | 0 clean | {'ERR_NO_FACE': 10000}
+model init 0.000s | media 0.111s | inference 4.183s | total 4.535s | under 12s = True
+Warm sessions and workers
+normal | 10000 rows | 20000 detector inputs | 0 classifier inputs | 0 clean | {'ERR_NO_FACE': 10000}
+model init 0.000s | media 0.170s | inference 4.047s | total 4.451s | under 12s = True
+Warm sessions and workers
+normal | 10000 rows | 20000 detector inputs | 0 classifier inputs | 0 clean | {'ERR_NO_FACE': 10000}
+model init 0.000s | media 0.142s | inference 4.092s | total 4.481s | under 12s = True
+Warm normal: median 4.481s | max 4.535s | under 12s 3/3
