@@ -6,7 +6,7 @@ A PAN is a Permanent Account Number. This tool checks whether the supplied infor
 
 > **Status — working pilot for human review.** The latest CPU test processed 10,000 rows in a median of **7.35 seconds** with the models already loaded. The test used real face photos, fictional application details and generated signatures. Validate the rules on authorized applications before operational use.
 
-[See a worked example](#follow-one-application) · [Try the demo](#try-the-demo) · [Read the measurements](#what-the-speed-test-measured) · [Install on Windows](#run-on-another-windows-computer) · [Developer guide](DEVELOPMENT.md)
+[Photo walkthrough](#follow-one-application) · [Change validation rules](#how-to-change-validation-rules) · [Try the demo](#try-the-demo) · [Read the measurements](#what-the-speed-test-measured) · [Install on Windows](#run-on-another-windows-computer) · [Developer guide](DEVELOPMENT.md)
 
 ## What problem does this solve?
 
@@ -16,9 +16,83 @@ Checking one row at a time takes effort and makes errors easy to miss. This prog
 
 ## Follow one application
 
-Suppose a fictional application has the name **ROHAN SHARMA**. For an individual record, the fifth PAN character should match the surname initial **S**. If the supplied number has **R** in that position, the program reports `ERR_PAN_SURNAME_MISMATCH`. An operator can look up the original form and correct the source. The software never guesses a replacement PAN.
+**Try this on the configured laptop.** Double-click **Photo Walkthrough.cmd** in the project folder. It tests the three photos below with the real CPU models and writes three separate pairs of reports. It uses one fictional application and a generated signature. No applicant photos, FairFace images or live records are involved. For a new computer, [install the CPU environment](#run-on-another-windows-computer) first.
 
-If the text is consistent, the program looks for the linked photograph and signature. A missing photo stops that row. A qualifying photo reaches the face detector. Finding two faces sends the row for review. Other rows can continue even if this one has a problem.
+![Three versions of one fictional portrait, from left to right evenly lit and sharp, very dark, and out of focus](docs/images/photo-quality.png)
+
+| Left · Clear | Middle · Too dark | Right · Out of focus |
+| --- | --- | --- |
+| Brightness **136.80** | Brightness **15.36** | Brightness **136.97** |
+| Sharpness **733.09** | Sharpness **13.68** | Sharpness **16.16** |
+| Passed the checks | Failed light and sharpness checks | Failed sharpness check |
+
+These are measured scores from the [runnable example](pan_validator/walkthrough.py). The portrait was generated for this guide. The program reads the three panels as separate inputs, sizes each to 200 × 200 pixels and encodes it as a JPEG. Scores can vary slightly with software versions. The walkthrough starts with the middle image, tries the right image, then finishes with the left one.
+
+### 1. Receive the application
+
+Imagine a reviewer receives the following fictional record. Each row contains text and references to two images. The generated record uses the same fields as the [15-row demo](#try-the-demo).
+
+| Field | Example | What the program checks |
+| --- | --- | --- |
+| Acknowledgment | `000000000000001` | Exactly 15 digits and unique within this submission |
+| Name and PAN | `ROHAN SHARMA` and `ZZAPS0001X` | The fourth character is P, so the fifth character S must match Sharma |
+| Date of birth | `14/08/1998` | A valid date. This example is an adult, so both images are required. |
+| Photo and signature | `ZZAPS0001X_P.jpg` and `ZZAPS0001X_S.jpg` | The files belong to the expected row and have the right format and dimensions |
+| Postal details | `201301` and `EE000000001IN` | Postal code and tracking number follow the expected patterns |
+
+The supplied QR text for this row is shown below. The validator compares the PAN, name, father's name and date of birth with the row. It also requires a nonempty SIG field. `DEMO1` is a placeholder.
+
+```text
+PAN:ZZAPS0001X|NAME:ROHAN SHARMA|FNAME:TEST SHARMA|DOB:14/08/1998|SIG:DEMO1
+```
+
+### 2. Check the files and the text
+
+The program checks the batch count and the table's recorded fingerprint. It then validates the row. If the PAN were `ZZAPR0001X` instead, its fifth character R would disagree with Sharma. The row would stop with `ERR_PAN_SURNAME_MISMATCH`. A reviewer would check the source application. The program never invents a replacement PAN.
+
+For the example as supplied, the text passes. The program reads the photo and signature, compares their fingerprints with the batch's list and checks the image dimensions.
+
+### 3. Check the signature and the first photo
+
+| Signature supplied in the walkthrough | Blank example from demo row 14 |
+| --- | --- |
+| ![Generated black test strokes and a small reference number](docs/images/demo-signature.jpg) | ![An intentionally blank white signature box](docs/images/demo-blank.jpg) |
+| **8.83% ink** · passes | **0% ink** · `ERR_BLANK_SIG` |
+
+The program counts dark pixels in the signature box. It accepts between 1% and 45%, inclusive. That checks whether the box contains a plausible amount of writing. It cannot prove who signed.
+
+The **first submission** uses the dark photo. Its brightness is 15.36, below the standard minimum of 55. Its sharpness is also below 80. The reviewer sees this row in `1-dark/quarantine_report.csv`.
+
+```csv
+ACK_NO,PAN_NUMBER,ERROR_CODES,SEVERITY,METRICS
+000000000000001,ZZAPS0001X,ERR_DARK_PHOTO|ERR_BLURRY_PHOTO,ERROR,"brightness=15.36, blur=13.68, ink=0.08829"
+```
+
+The vertical bar separates two findings on the same record. The report calls the sharpness score `blur`. **A higher score means more visible edge detail.** This photo fails before either AI model runs. Ask for a better-lit, in-focus replacement.
+
+### 4. Correct the photo and check again
+
+The **second submission** fixes the lighting. Its sharpness is still only 16.16, so `2-blurry/quarantine_report.csv` contains `ERR_BLURRY_PHOTO`. The applicant needs a focused replacement.
+
+The **third submission** uses the clear photo. Both quality scores pass. YuNet detects one face in the photo and none in the signature. The advisory classifier runs and raises no warning for this example. The same acknowledgment appears in `3-clear/clean_batch.csv`. The report contains only its header. The record is ready for human review.
+
+Each attempt is a separate one-row batch. The program builds fresh checksums for these fictional inputs. In real use, request a corrected batch from the authorized source. Editing the CSV report does not correct the original application.
+
+### 5. Inspect the results yourself
+
+Open **output-walkthrough** in the project folder. Each run creates a new folder with a short random name, so an earlier run stays available for comparison.
+
+```text
+output-walkthrough/
+  <run folder>/
+    1-dark/      clean_batch.csv (0 rows)     quarantine_report.csv (1 error)
+    2-blurry/    clean_batch.csv (0 rows)     quarantine_report.csv (1 error)
+    3-clear/     clean_batch.csv (1 row)      quarantine_report.csv (0 errors)
+```
+
+The counts exclude column headers. The walkthrough uses real ONNX inference on qualifying inputs. The separate **Run Demo.cmd** uses simulated predictions to teach all 15 rule examples. Neither command sends anything to a printer.
+
+### How the complete process fits together
 
 ```mermaid
 flowchart TD
@@ -81,6 +155,81 @@ Checking QR text means comparing fields that another system already extracted. C
 | Passed | No blocking rule fired. | Continue the approved human review process. |
 
 The separate CPU pilot names its passing file **pending_review.csv** and writes a **summary.json** with totals in each job folder. No command here grants permission to print.
+
+## How to change validation rules
+
+**First decide which program you are running.** Two sets of limits are already available. Changing a limit affects every record using that set. It does not change previous reports.
+
+| Program | Settings used |
+| --- | --- |
+| Photo Walkthrough.cmd / Run Demo.cmd / standalone validator | Standard |
+| Photo walkthrough with `--pilot` | Pilot for this run |
+| Offline CPU review with `python -m pan_validator.pilot` | Standard by default. Add `--calibrated` for pilot limits and classifier calibration. |
+| Windows background service, including its FairFace test | Pilot. Restart the service after a saved code change. |
+
+### Compare the two settings without editing code
+
+In VS Code, open **Terminal → New Terminal** in the project folder. Run each command separately.
+
+```powershell
+.\.venv\Scripts\python.exe -m pan_validator.walkthrough
+.\.venv\Scripts\python.exe -m pan_validator.walkthrough --pilot
+```
+
+Both runs should give the same decisions on these three photos. Their scores are far from the boundaries. A photo with brightness **48** and sharpness **90** illustrates the difference. Standard flags it as dark. Pilot lets it continue, provided the remaining checks pass.
+
+| Photo rule | Standard | Pilot | Effect of raising the number |
+| --- | ---: | ---: | --- |
+| Minimum brightness | 55 | 40 | More dark photos are flagged |
+| Maximum brightness | 230 | 215 | Fewer bright photos are flagged |
+| Minimum sharpness | 80 | 50 | More soft photos are flagged |
+
+Brightness is the average grayscale value on a scale from 0 (black) to 255 (white). Sharpness is a separate edge-detail score, with no 255 ceiling. Equality passes at each limit. For example, standard brightness 55 passes that check while 54.99 fails.
+
+### Change one rule in VS Code
+
+Suppose you want the **standard** checks to flag more dark photos. There is no settings screen yet. The active values are in [pan_validator/quality.py](pan_validator/quality.py). The JSON reports record previous experiments. Editing them has no effect on validation.
+
+1. Make a separate working copy for practice, or use a new Git branch. Start with a clean copy and keep the original values so you can undo the edit.
+2. Open **pan_validator → quality.py**. Press **Ctrl+F**, search for `STANDARD =` and find the following lines.
+
+```python
+STANDARD = (55, 230, 80)
+PILOT = (40, 215, 50)
+```
+
+3. The numbers are **minimum brightness, maximum brightness, minimum sharpness**, in that order. For a small change, replace just the first 55 with 60. Keep the commas and parentheses. Press **Ctrl+S**.
+
+```python
+STANDARD = (60, 230, 80)
+```
+
+4. A photo scoring 58 would now be flagged as dark. A photo scoring exactly 60 would pass the brightness check. The service still uses `PILOT`, so this edit leaves it unchanged.
+5. **See the difference on the included photos.** In your practice copy only, temporarily change 60 to **140** and run **Photo Walkthrough.cmd**. The clear photo scores 136.80. It should now receive `ERR_DARK_PHOTO` and skip AI processing. This intentionally strict value demonstrates the effect of the rule. Restore **55** after the exercise.
+6. Run the checks below. For an intentional permanent change, agree on accepted and rejected examples, add boundary tests, then update the matching expected profile in [test_pilot.py](pan_validator/tests/test_pilot.py) and the documentation. That test deliberately catches changes to the agreed defaults. Investigate any other failures before using the new limits.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q pan_validator/tests
+.\.venv\Scripts\python.exe -m pan_validator.walkthrough
+```
+
+If pytest is missing, use the [installation instructions](#run-on-another-windows-computer). The walkthrough starts a new process each time. For a **pilot service change** on the configured laptop, wait until the service is idle. Open **Service Control.cmd**. Choose **7 then 4** for CPU or **6 then 2** for GPU. Choose **1** to check status. Editing GitHub alone does not update an already-running laptop.
+
+### Where to find other rules
+
+| What you want to change | File to open | Search for |
+| --- | --- | --- |
+| PAN format or surname initial | [rules.py](pan_validator/rules.py) | `valid_pan` or `ERR_PAN_SURNAME_MISMATCH` |
+| Age, date of birth or minor handling | [rules.py](pan_validator/rules.py) | `valid_dob`, `minor =` and `ERR_MINOR_MEDIA_PRESENT` |
+| QR fields, postal code or dispatch barcode | [rules.py](pan_validator/rules.py) | `qr_valid` or `ERR_INVALID_DISPATCH` |
+| Blank signature or excessive ink | [quality.py](pan_validator/quality.py) | `ink < 0.01` or `ink > 0.45`. Fractions 0.01 and 0.45 mean 1% and 45%. |
+| Face count or face in a signature | [models/__init__.py](pan_validator/models/__init__.py) | `def assess` |
+| Minimum confidence for the advisory warning | [models/__init__.py](pan_validator/models/__init__.py) | `score >= 0.90` and `prediction.conf >= 0.90` |
+| Detector sensitivity | [models/open_models.py](pan_validator/models/open_models.py) | `SCORE = 0.85`. Lower scores can increase false detections. |
+
+Image dimensions are also used to allocate memory and prepare model inputs. Changing the width or height requires coordinated changes across the reader, shared buffers, input preparation and tests. Treat that as an engineering change.
+
+For any permanent update, compare both versions on the same approved sample. Count good records incorrectly stopped and faulty records incorrectly passed. More passing records alone do not prove an improvement. Keep the previous version available for rollback.
 
 ## What the speed test measured
 

@@ -20,6 +20,9 @@ manifest.json
 *.jpg
 *.jpeg
 *.png
+!docs/images/photo-quality.png
+!docs/images/demo-signature.jpg
+!docs/images/demo-blank.jpg
 .env
 .env.*
 *.key
